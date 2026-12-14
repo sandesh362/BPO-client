@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope/index.css";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — brand palette and typography                       */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Brand palette (refined from the brief) */
+  --color-navy-950: #0a1224;
+  --color-navy-900: #101b33;
+  --color-navy-800: #17264a;
+  --color-navy-700: #21345f;
+
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dfe8ff;
+  --color-brand-200: #c4d4ff;
+  --color-brand-300: #9db7ff;
+  --color-brand-400: #6e90fb;
+  --color-brand-500: #315cf5;
+  --color-brand-600: #2449db;
+  --color-brand-700: #1e3ab8;
+
+  --color-mist-50: #f7f8fc;
+  --color-mist-100: #eff2f8;
+
+  --color-ink-900: #172033;
+  --color-ink-700: #2a3650;
+  --color-slate-500: #526078;
+  --color-slate-400: #5f6c84;
+
+  --color-line: #e5e9f2;
+  --color-line-strong: #d3dae8;
+
+  --color-mint-50: #eafaf4;
+  --color-mint-100: #d2f3e6;
+  --color-mint-300: #7fe0c2;
+  --color-mint-400: #3cd0a4;
+  --color-mint-500: #0f9d76;
+  --color-mint-600: #0b7f60;
+  --color-mint-700: #0a6650;
+
+  --color-amber-50: #fff8eb;
+  --color-amber-100: #fdeecb;
+  --color-amber-500: #b86e00;
+  --color-amber-700: #8a5200;
+
+  --color-red-50: #fef2f2;
+  --color-red-100: #fde4e4;
+  --color-red-600: #c62828;
+  --color-red-700: #a51f1f;
+
+  /* Typography */
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-hero: clamp(2.35rem, 1.25rem + 4.3vw, 4.35rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.035em;
+
+  --text-h2: clamp(1.75rem, 1.25rem + 1.9vw, 2.65rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.028em;
+
+  --text-h3: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.015em;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(16 27 51 / 0.04), 0 8px 24px -12px rgb(16 27 51 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(16 27 51 / 0.05), 0 18px 40px -16px rgb(16 27 51 / 0.22);
+  --shadow-float: 0 18px 50px -18px rgb(16 27 51 / 0.28);
+  --shadow-header: 0 1px 0 rgb(16 27 51 / 0.06), 0 10px 30px -18px rgb(16 27 51 / 0.18);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.7s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.5s ease both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base styles                                                        */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink-900 antialiased;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-500);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Anchored sections stop below the sticky header */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities & components                                             */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-4xl px-5 sm:px-8;
+  }
+
+  /* Eyebrow label with a small upward-progress tick */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.14em] uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-[2px] w-5 rounded-full bg-current;
+  }
+
+  /* Signature "grid-paper" background for soft sections */
+  .bg-grid-soft {
+    background-image:
+      linear-gradient(to right, rgb(16 27 51 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 27 51 / 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .bg-dot-soft {
+    background-image: radial-gradient(rgb(16 27 51 / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Hero atmosphere: layered radial washes on off-white */
+  .hero-canvas {
+    background-color: var(--color-mist-50);
+    background-image:
+      radial-gradient(58rem 32rem at 82% -10%, rgb(49 92 245 / 0.20), transparent 62%),
+      radial-gradient(42rem 28rem at 8% 108%, rgb(15 157 118 / 0.11), transparent 62%),
+      radial-gradient(30rem 22rem at 55% 45%, rgb(49 92 245 / 0.07), transparent 70%);
+  }
+
+  /* Dark section texture */
+  .bg-navy-atmosphere {
+    background-color: var(--color-navy-900);
+    background-image:
+      radial-gradient(48rem 30rem at 88% -20%, rgb(49 92 245 / 0.38), transparent 62%),
+      radial-gradient(36rem 26rem at -8% 110%, rgb(15 157 118 / 0.20), transparent 60%);
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+
+  .text-link {
+    @apply font-semibold text-brand-600 underline decoration-brand-200 decoration-2 underline-offset-[5px] transition-colors hover:text-brand-700 hover:decoration-brand-400;
+  }
+
+  .field-input {
+    @apply block w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-[0.95rem] text-ink-900 shadow-[inset_0_1px_2px_rgb(16_27_51/0.04)] transition-colors placeholder:text-slate-400 hover:border-slate-400/60 focus:border-brand-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+  }
+
+  .field-input[aria-invalid="true"] {
+    @apply border-red-600 bg-red-50/40;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-900;
+  }
+
+  .field-required {
+    @apply ml-0.5 font-bold text-red-600;
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-start gap-1.5 text-[0.83rem] font-medium text-red-700;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Motion preferences                                                 */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

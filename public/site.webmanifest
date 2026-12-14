@@ -1,0 +1,13 @@
+{
+  "name": "BPO Career Assist — BPO Job Assistance",
+  "short_name": "BPO Career Assist",
+  "description": "BPO-focused job assistance, role-based matching and interview coordination for freshers and experienced candidates.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F7F8FC",
+  "theme_color": "#101B33",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
