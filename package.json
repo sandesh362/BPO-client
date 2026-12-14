@@ -1,8 +1,8 @@
 {
-  "name": "bpo-career-assist",
+  "name": "ga-manpower-solutions",
   "private": true,
   "version": "1.0.0",
-  "description": "Static marketing and candidate-inquiry website for a BPO career assistance service.",
+  "description": "Static marketing and candidate-inquiry website for G&A Manpower Solutions — BPO job assistance, matching and interview coordination.",
   "type": "module",
   "scripts": {
     "dev": "vite",

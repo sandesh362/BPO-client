@@ -3,7 +3,7 @@
 interface ImportMetaEnv {
   /** Production domain, e.g. https://your-domain.com (used for canonical URLs, Open Graph, sitemap). */
   readonly VITE_SITE_URL?: string;
-  /** Working brand name. Replace once the final business name is confirmed. */
+  /** Brand name (defaults to "G&A Manpower Solutions"). */
   readonly VITE_BRAND_NAME?: string;
   /** Business email address. Leave empty until confirmed. */
   readonly VITE_CONTACT_EMAIL?: string;

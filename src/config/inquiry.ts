@@ -39,7 +39,7 @@ export const inquiryValidationMessages = {
 } as const;
 
 /** Local-storage key used only to prevent accidental duplicate submissions. */
-export const lastSubmissionStorageKey = "bpo-career-assist:last-submission";
+export const lastSubmissionStorageKey = "ga-manpower-solutions:last-submission";
 
 /** Duplicate-submission guard window (milliseconds). No candidate data is stored. */
 export const duplicateSubmissionWindowMs = 60_000;

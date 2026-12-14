@@ -14,17 +14,17 @@ function readEnv(value: string | undefined): string {
 /** Reserved placeholder domain used until VITE_SITE_URL is configured. */
 export const FALLBACK_SITE_URL = "https://your-domain.example";
 
-/** Working name used until the owner confirms the final brand name. */
-export const DEFAULT_BRAND_NAME = "BPO Career Assist";
+/** Owner-confirmed brand name (from the supplied G&A Manpower Solutions logo). */
+export const DEFAULT_BRAND_NAME = "G&A Manpower Solutions";
 
 export const siteConfig = {
   brand: {
-    /** PLACEHOLDER: working brand name — set VITE_BRAND_NAME (or edit this file) once confirmed. */
+    /** Brand name confirmed from the owner-supplied logo — override with VITE_BRAND_NAME if needed. */
     name: readEnv(import.meta.env.VITE_BRAND_NAME) || DEFAULT_BRAND_NAME,
-    shortName: readEnv(import.meta.env.VITE_BRAND_NAME) || DEFAULT_BRAND_NAME,
+    shortName: readEnv(import.meta.env.VITE_BRAND_NAME) || "G&A Manpower",
     tagline: "BPO job assistance, role matching and interview coordination",
     description:
-      "BPO Career Assist helps freshers and experienced candidates explore BPO and customer support roles, review suitable opportunities, and coordinate interviews through clear, paid assistance packages.",
+      "G&A Manpower Solutions helps freshers and experienced candidates explore BPO and customer support roles, review suitable opportunities, and coordinate interviews through clear, paid assistance packages.",
   },
   url: {
     /** Canonical site URL (no trailing slash). Falls back to a reserved .example placeholder. */

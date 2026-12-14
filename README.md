@@ -1,4 +1,4 @@
-# BPO Career Assist — BPO Career & Job Placement Website
+# G&A Manpower Solutions — BPO Career & Job Placement Website
 
 A static, production-ready website for a business that helps candidates explore **BPO and customer-support job opportunities** and receive **job-search assistance, role-based matching and interview coordination** through paid service packages.
 
@@ -90,7 +90,7 @@ Copy `.env.example` → `.env` (local) or add the variables in your host's dashb
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `VITE_SITE_URL` | Recommended | Public production URL, e.g. `https://your-domain.com`. Used for canonical URLs, Open Graph, `robots.txt` and `sitemap.xml`. Without it, a reserved `.example` placeholder domain is used (no fake domain is ever published as real). |
-| `VITE_BRAND_NAME` | Optional | Working name fallback is **BPO Career Assist** — change once the final brand name is confirmed. |
+| `VITE_BRAND_NAME` | Optional | Brand name fallback is **G&A Manpower Solutions** (owner-supplied). Override only if the display name changes. |
 | `VITE_CONTACT_EMAIL` | Owner | Business email. Shown on Help Center + footer, used for `mailto:` links. Blank → "not configured yet" placeholder. |
 | `VITE_CONTACT_PHONE` | Owner | Business phone (e.g. `+91 98765 43210`). Blank → placeholder. |
 | `VITE_WHATSAPP_NUMBER` | Owner | WhatsApp Business number in international format, digits only (e.g. `919876543210`). Blank → no WhatsApp links are rendered, honest notes shown instead. |
@@ -275,11 +275,10 @@ This writes `dist/<route>/index.html` for every indexable route with the rendere
 
 ## 11. Owner-supplied details still required
 
-These are intentionally placeholders until the owner confirms them:
+These are intentionally placeholders until the owner confirms them. (Brand name and logo are already owner-supplied: **G&A Manpower Solutions**.)
 
 | Item | Where to set it | Shown as now |
 | --- | --- | --- |
-| Final brand / business name | `VITE_BRAND_NAME` or `src/config/site.ts` | "BPO Career Assist" (working name) |
 | Business email | `VITE_CONTACT_EMAIL` | "Email not configured yet" |
 | Business phone | `VITE_CONTACT_PHONE` | "Phone not configured yet" |
 | WhatsApp Business number | `VITE_WHATSAPP_NUMBER` | "not configured yet" notes; no links |
@@ -320,6 +319,15 @@ The structure anticipates the next phases without implementing them now:
 ---
 
 ## 14. Image credits & replacement
+
+**Company logo (owner-supplied):** the G&A Manpower Solutions logo is the owner's asset. Processed transparent variants live in `src/assets/images/`:
+
+- `ga-logo-orig.png` — the original upload (544×381).
+- `ga-logo-horizontal.png` — horizontal lockup (G mark + "G & A" + "MANPOWER SOLUTIONS" bar) used in the header.
+- `ga-logo-stacked.png` — full stacked lockup used in the footer (on a white chip) and as `public/logo.png` (schema.org `Organization.logo`).
+- `ga-logo-mark.png` — the G mark alone (favicon, apple-touch-icon).
+
+`public/favicon.svg` embeds the mark; `public/apple-touch-icon.png` is the mark on a white 180×180 tile. If the brand mark ever changes, replace `ga-logo-orig.png` and regenerate the three variants (transparent background, trimmed), then update `public/favicon.svg`, `public/apple-touch-icon.png` and `public/og-image.jpg`.
 
 The photography in `src/assets/images/` is AI-generated specifically for this project and contains no real employer branding. Replace with licensed real photography any time:
 

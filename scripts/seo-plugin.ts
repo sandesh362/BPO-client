@@ -28,7 +28,7 @@ function resolveBrandName(): string {
   } catch {
     // No .env — fall through.
   }
-  return "BPO Career Assist";
+  return "G&A Manpower Solutions";
 }
 
 function resolveSiteUrl(): string {
@@ -49,6 +49,11 @@ function escapeXml(value: string): string {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
+}
+
+/** Escape for use inside a JSON string (JSON-LD block) — keeps & literal. */
+function escapeJson(value: string): string {
+  return value.replaceAll("\\", "\\\\").replaceAll('"', '\\"');
 }
 
 function buildSitemap(siteUrl: string): string {
@@ -100,6 +105,7 @@ export function seoPlugin(): Plugin {
     transformIndexHtml(html) {
       return html
         .replaceAll("%VITE_SITE_URL%", siteUrl)
+        .replaceAll("%VITE_BRAND_NAME_JSON%", escapeJson(brandName))
         .replaceAll("%VITE_BRAND_NAME%", escapeXml(brandName));
     },
     generateBundle() {
