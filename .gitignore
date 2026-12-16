@@ -1,0 +1,44 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+dist-*
+*.local
+
+# Environment files (keep .env.example committed)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Test and tooling caches
+coverage
+.vite
+.vitest
+*.tsbuildinfo
+
+# Runtime data (e.g. local form-relay storage)
+.data
+
+# Original high-resolution source photos (regenerate variants with npm run optimize:images)
+src/assets/images/raw/
